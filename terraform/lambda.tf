@@ -2,7 +2,7 @@ resource "aws_lambda_function" "service_lambda" {
   description   = "Lambda Function which handles requests for serverless datasets-service"
   function_name = "${var.environment_name}-${var.service_name}-lambda-${data.terraform_remote_state.region.outputs.aws_region_shortname}"
   handler       = "datasets_service"
-  runtime       = "provided.al2"
+  runtime       = "provided.al2023"
   architectures = ["arm64"]
   role          = aws_iam_role.datasets_service_lambda_role.arn
   timeout       = 300
